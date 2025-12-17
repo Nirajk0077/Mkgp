@@ -1746,6 +1746,10 @@ async def auto_filter(client, msg, spoll=False):
                 await orig_msg.delete()
             except Exception:
                 pass
+            try:
+                await client.send_message(chat_id=sent_obj.chat.id, text=script.DELETED_TXT, parse_mode=enums.ParseMode.HTML)
+            except Exception:
+                pass
         except Exception:
             # ignore scheduling errors
             pass
